@@ -1,0 +1,2 @@
+import {json,authorized} from "../../_shared.js";
+export async function onRequestGet({request,env}){if(!authorized(request,env))return json({error:"Niet toegestaan"},401);try{const {results}=await env.DB.prepare("SELECT * FROM submissions ORDER BY id DESC LIMIT 200").all();return json({submissions:(results||[]).map(x=>({...x,quantities:JSON.parse(x.quantities)}))});}catch(e){return json({error:"Aanvragen konden niet worden geladen"},500);}}
